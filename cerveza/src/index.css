@@ -1,0 +1,215 @@
+/* Paleta de Colores Dinámica e Inspiración Artesanal - Modo Oscuro Premium */
+:root {
+  --primary: #f59e0b;        /* Ámbar brillante para resaltar en fondo oscuro */
+  --primary-hover: #d97706;  /* Ámbar Intermedio */
+  --secondary: #ffffff;      /* Texto principal ahora es blanco */
+  --success: #22c55e;        /* Verde Esmeralda brillante */
+  --success-hover: #16a34a;
+  --danger: #ef4444;         /* Rojo Alerta vibrante */
+  --danger-hover: #dc2626;
+  --neutral-dark: #cbd5e1;   /* Texto secundario (Gris claro legible) */
+  
+  /* CAMBIO: Tonos de azul oscuro profesional */
+  --bg-main: #0f172a;        /* Azul Oscuro Profundo para el fondo general */
+  --bg-card: #1e293b;        /* Azul Slate para formularios y tarjetas */
+  --border-color: #334155;   /* Bordes sutiles para separar en la oscuridad */
+  
+  --shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
+  --shadow-md: 0 4px 12px rgba(0,0,0,0.3);
+  --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.4);
+}
+
+/* Contenedor Principal */
+.gestion-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--neutral-dark);
+  background-color: var(--bg-main); /* Aplicamos el fondo azul oscuro */
+  min-height: 100vh;
+}
+
+.gestion-container h2 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin-bottom: 30px;
+  letter-spacing: -0.025em;
+  border-bottom: 2px solid var(--border-color);
+  padding-bottom: 15px;
+}
+
+/* Formulario Limpio y Enfocado */
+.form-gestion {
+  background: var(--bg-card); /* Fondo azul intermedio para resaltar */
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-md);
+  margin-bottom: 40px;
+  max-width: 550px;
+  border: 1px solid var(--border-color);
+}
+
+.form-gestion h3 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  font-size: 1.35rem;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.form-group {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #ffffff;
+}
+
+.form-group input {
+  padding: 12px 16px;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  font-size: 0.95rem;
+  background-color: #0f172a; /* Fondo del input oscuro */
+  transition: all 0.2s ease-in-out;
+  color: #ffffff;            /* Texto que escribe el usuario en blanco */
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: var(--primary);
+  background-color: #1e293b;
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.2);
+}
+/* Botón Editar Card (Actualizado para el fondo azul oscuro) */
+.btn-edit {
+  background-color: rgba(245, 158, 11, 0.1); /* Fondo ámbar muy sutil y transparente */
+  color: #f59e0b;                             /* Texto e ícono ámbar brillante */
+  border: 1px solid rgba(245, 158, 11, 0.4);  /* Borde ámbar suave */
+  width: 50%;
+}
+
+.btn-edit:hover {
+  background-color: #f59e0b;                  /* Se llena por completo al pasar el mouse */
+  color: #0f172a;                             /* El texto cambia a azul oscuro */
+  transform: translateY(-1px);
+}
+
+/* Botón Eliminar Card (Mejorado para el modo oscuro) */
+.btn-delete {
+  background-color: rgba(239, 68, 68, 0.1);   /* Fondo rojo sutil y transparente */
+  color: #ef4444;                             /* Texto rojo neón vibrante */
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  width: 50%;
+}
+
+.btn-delete:hover {
+  background-color: #ef4444;                  /* Se llena de rojo sólido */
+  color: #ffffff;                             /* Letras blancas */
+  transform: translateY(-1px);
+  box-shadow: 0 0 12px rgba(239, 68, 68, 0.4); /* Destello de advertencia */
+}
+/* Contenedor que recorta la imagen al tamaño exacto */
+.card-image-container {
+  width: 100%;
+  height: 240px;          /* 1. Modifica esta altura a tu gusto (ej. 240px o 250px) */
+  background-color: #0f172a; /* Fondo azul oscuro por si la imagen tarda en cargar */
+  overflow: hidden;       /* Esconde cualquier excedente de la foto */
+  position: relative;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* La imagen se adapta de forma inteligente */
+.card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;      /* 2. ¡ESTA ES LA MAGIA! Centra, escala y recorta la foto sin deformarla */
+  object-position: center;/* Asegura que el centro de la etiqueta de la cerveza siempre sea visible */
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+/* ==========================================================================
+   ESTRUCTURA DEL GRID Y DE LAS TARJETAS (Añade esto a tu CSS)
+   ========================================================================== */
+
+/* Contenedor que organiza las tarjetas en columnas y las separa entre sí */
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px; /* Separación horizontal y vertical de 30px entre tarjetas */
+  padding: 20px 0;
+}
+
+/* La tarjeta individual */
+.card-item {
+  background: var(--bg-card);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column; /* Alinea la imagen arriba y el contenido abajo */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card-item:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* El bloque de texto dentro de la tarjeta */
+.card-content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1; /* Hace que todas las tarjetas midan lo mismo verticalmente */
+}
+
+/* Título de la Cerveza */
+.card-title {
+  margin: 0 0 6px 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+/* Estilo/Tipo de Cerveza */
+.card-subtitle {
+  margin: 0 0 20px 0; /* Espacio de 20px antes de los botones */
+  color: var(--neutral-dark);
+  font-size: 0.95rem;
+  flex-grow: 1; /* Empuja los botones siempre al fondo de forma uniforme */
+}
+
+/* Contenedor horizontal para los botones Editar y Eliminar */
+.card-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px; /* Espacio de separación entre ambos botones */
+}
+
+/* Base común para que los botones tengan buena altura y fuente */
+.btn-edit, .btn-delete {
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+/* Línea divisoria opcional entre el formulario y el catálogo */
+hr {
+  border: 0;
+  height: 1px;
+  background: var(--border-color);
+  margin: 40px 0;
+}
